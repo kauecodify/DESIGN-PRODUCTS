@@ -613,38 +613,38 @@
   <text x="480" y="620" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" letter-spacing="3" fill="#6B7280">MODELO NO LABORATÓRIO — FIT &amp; PROPORÇÃO</text>
 </svg>`)
             };
-
-            // Os 5 ângulos da galeria (com ilustrações SVG de alta definição como fallback nativo)
+            // Os 5 ângulos da galeria direcionados para a pasta local assets/
+            // (com ilustrações SVG de alta definição como fallback automático)
             const galleryPhotos = [
                 {
                     id: 0,
-                    src: svgAngles.front,
-                    label: 'Frente no pedestal (PIET)',
+                    src: 'assets/1.jpg',
+                    label: 'Frente no pedestal',
                     fallback: svgAngles.front
                 },
                 {
                     id: 1,
-                    src: svgAngles.back,
+                    src: 'assets/2.jpg',
                     label: 'Ângulo traseiro com cordão',
                     fallback: svgAngles.back
                 },
                 {
                     id: 2,
-                    src: svgAngles.macro,
-                    label: 'Macro da ponte gravada PIET',
+                    src: 'assets/3.jpg',
+                    label: 'Detalhe com luva no laboratório',
                     fallback: svgAngles.macro
                 },
                 {
                     id: 3,
-                    src: svgAngles.flatlay,
-                    label: 'Flat-lay kit completo',
-                    fallback: svgAngles.flatlay
+                    src: 'assets/4.jpg',
+                    label: 'Modelo no laboratório',
+                    fallback: svgAngles.model
                 },
                 {
                     id: 4,
-                    src: svgAngles.model,
-                    label: 'Modelo no laboratório',
-                    fallback: svgAngles.model
+                    src: 'assets/5.jpg',
+                    label: 'Perfil lateral com cordão',
+                    fallback: svgAngles.flatlay
                 }
             ];
 
