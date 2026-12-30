@@ -1,6 +1,8 @@
-# Oakley - Plantaris Codeview x PIET x LABORATORY OF K
-
-https://oakley-plantariscodeview.vercel.app
+<div align="center">
+  <a href="https://oakley-plantariscodeview.vercel.app/#" target="_blank">
+    <img src="https://github.com/user-attachments/assets/2beecc78-cd0f-464a-93f8-02826467d72f" alt="Oakley Plantaris Codeview x PIET x Laboratory of K" width="100%"/>
+  </a>
+</div>
 
 <img width="2304" height="1728" alt="Gemini_Generated_Image (67)" src="https://github.com/user-attachments/assets/b6067452-4e97-4746-a60d-4e30fe174ca0" />
 
