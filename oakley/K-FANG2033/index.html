@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K-FANG 2033 — Laboratory of K × Fendi × Oakley</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f6f6f5;
+      --ink: #111111;
+      --muted: #666666;
+      --line: #e5e5e3;
+      --accent: #111111;
+      --radius: 0px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; background: none; border: none; color: inherit; }
+
+    /* Announcement bar */
+    .announce {
+      background: #111;
+      color: #fff;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 8px 16px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 12px;
+    }
+    .curr-toggle {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      background: var(--bg-soft);
+    }
+    .curr-toggle button {
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+    .curr-toggle button.active {
+      background: #111;
+      color: #fff;
+    }
+    .cart-btn {
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 11px;
+      padding: 6px 12px;
+      border: 1px solid #111;
+    }
+
+    /* Main Product Grid */
+    .pdp {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 36px 28px 64px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .gallery-main {
+      position: relative;
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      cursor: zoom-in;
+    }
+    .gallery-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .gallery-thumbs {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .thumb {
+      border: 1px solid var(--line);
+      background: var(--bg-soft);
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      padding: 0;
+      opacity: 0.65;
+      transition: opacity 0.2s, border-color 0.2s;
+    }
+    .thumb.active, .thumb:hover {
+      opacity: 1;
+      border-color: #111;
+    }
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Product Info */
+    .kicker {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+    .edition-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid #111;
+      padding: 3px 8px;
+      margin-bottom: 18px;
+    }
+    .price-box {
+      padding: 16px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 20px;
+    }
+    .price-main {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .price-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .fx-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      font-size: 11px;
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      padding: 4px 10px;
+    }
+    .fx-pill input {
+      width: 58px;
+      border: none;
+      background: transparent;
+      font: inherit;
+      font-weight: 700;
+      text-align: right;
+      border-bottom: 1px solid #999;
+    }
+
+    .swatches-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+      color: var(--muted);
+    }
+    .swatches-label strong { color: var(--ink); }
+    .swatches {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .swatch {
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      text-align: left;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .swatch.active {
+      border-color: #111;
+      background: var(--bg-soft);
+      font-weight: 600;
+    }
+    .dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.2);
+      flex-shrink: 0;
+    }
+    .dot.gold { background: linear-gradient(135deg, #d4a13d, #8a6016); }
+    .dot.silver { background: linear-gradient(135deg, #777b80, #2c2f33); }
+
+    .btn-primary {
+      width: 100%;
+      background: #111;
+      color: #fff;
+      padding: 15px 20px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .btn-primary:hover { background: #2c2c2c; }
+
+    /* CEP */
+    .cep-box {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .cep-box input {
+      flex: 1;
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+    .cep-box button {
+      border: 1px solid #111;
+      padding: 10px 16px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .cep-result {
+      font-size: 12px;
+      color: var(--muted);
+      min-height: 18px;
+      margin-bottom: 20px;
+    }
+
+    /* Accordions */
+    details {
+      border-top: 1px solid var(--line);
+      padding: 14px 0;
+    }
+    details:last-of-type { border-bottom: 1px solid var(--line); }
+    summary {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    details p, details ul {
+      font-size: 13px;
+      color: #333;
+      margin-top: 10px;
+      line-height: 1.6;
+    }
+    details ul { padding-left: 18px; }
+
+    /* Technical Dossier Section */
+    .dossier {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 56px 28px;
+      border-top: 1px solid var(--line);
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .section-head h2 {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .dossier-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .dossier-card {
+      border: 1px solid var(--line);
+      padding: 20px;
+      background: var(--bg-soft);
+    }
+    .dossier-card .num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+    }
+    .dossier-card h3 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .dossier-card p {
+      font-size: 12.5px;
+      color: #444;
+      line-height: 1.55;
+    }
+
+    /* Assets Catalog */
+    .catalog {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 56px 28px 80px;
+      border-top: 1px solid var(--line);
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-btn {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+    .filter-btn.active {
+      background: #111;
+      color: #fff;
+      border-color: #111;
+    }
+    .asset-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .asset-card {
+      border: 1px solid var(--line);
+      background: #fff;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .asset-card:hover {
+      border-color: #111;
+      transform: translateY(-2px);
+    }
+    .asset-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      background: var(--bg-soft);
+    }
+    .asset-meta {
+      padding: 10px 12px;
+      font-size: 11.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .asset-tag {
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.9);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 80vh;
+      object-fit: contain;
+      background: #fff;
+    }
+    .lightbox-caption {
+      color: #fff;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 28px;
+      color: #fff;
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    /* Cart Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 80;
+      display: none;
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100%;
+      width: 390px;
+      max-width: 94vw;
+      background: #fff;
+      z-index: 90;
+      transform: translateX(100%);
+      transition: transform 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid var(--line);
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .drawer-body {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .cart-item {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+    .cart-item img {
+      width: 76px;
+      height: 60px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+    }
+    .qty-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+      font-size: 12px;
+    }
+    .qty-btn {
+      width: 24px;
+      height: 24px;
+      border: 1px solid var(--line);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .drawer-foot {
+      padding: 20px;
+      border-top: 1px solid var(--line);
+    }
+    .subtotal-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px;
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    @media (max-width: 980px) {
+      .pdp { grid-template-columns: 1fr; gap: 28px; }
+      .dossier-grid, .asset-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .dossier-grid, .asset-grid { grid-template-columns: 1fr; }
+      .gallery-thumbs { grid-template-columns: repeat(4, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="announce">Edição de Arquivo Numerada 01/50 — Deposição PVD Ouro 24K &amp; Prata .999 Certificados</div>
+
+  <header>
+    <div class="brand">Laboratory of K × Fendi × Oakley</div>
+    <div class="header-actions">
+      <div class="curr-toggle" aria-label="Selecionar moeda">
+        <button id="currUSD" onclick="setCurrency('USD')">USD $</button>
+        <button id="currBRL" class="active" onclick="setCurrency('BRL')">BRL R$</button>
+      </div>
+      <button class="cart-btn" onclick="openCart()">Sacola (<span id="cartCount">1</span>)</button>
+    </div>
+  </header>
+
+  <main class="pdp">
+    <section>
+      <div class="gallery-main" id="zoomWrap">
+        <img id="mainImg" src="assets/hero-chrome-amber.png" alt="K-FANG 2033" />
+      </div>
+      <div class="gallery-thumbs" id="thumbBar"></div>
+    </section>
+
+    <section>
+      <div class="kicker">Archive Eyewear · Model 2033</div>
+      <h1>K-FANG 2033</h1>
+      <div class="edition-badge">Tiragem Numerada 01/50 · X-Metal CNC 5 Eixos</div>
+
+      <div class="price-box">
+        <div class="price-main" id="priceMain">R$ 49.300,00</div>
+        <div class="price-sub" id="priceSub">10x de R$ 4.930,00 sem juros · Ref. US$ 8,500.00</div>
+        <div class="fx-pill">
+          <span>Câmbio 1 USD =</span>
+          <input id="fxInput" type="number" step="0.01" min="1" value="5.80" onchange="updatePrices()" />
+          <span>BRL</span>
+        </div>
+      </div>
+
+      <div class="swatches-label">Edição: <strong id="editionLabel">Chrome &amp; Amber (Ouro 24K)</strong></div>
+      <div class="swatches">
+        <button class="swatch active" id="swGold" onclick="selectEdition('gold')">
+          <span class="dot gold"></span>
+          <span>Chrome &amp; Amber<br><small style="color:#666">Ouro 24K PVD</small></span>
+        </button>
+        <button class="swatch" id="swSilver" onclick="selectEdition('silver')">
+          <span class="dot silver"></span>
+          <span>Titanium &amp; Dark Smoke<br><small style="color:#666">Prata .999 PVD</small></span>
+        </button>
+      </div>
+
+      <button class="btn-primary" onclick="addToCart()">Adicionar à Sacola</button>
+
+      <div class="cep-box">
+        <input id="cepInput" type="text" placeholder="Digite seu CEP (ex: 06754-000)" maxlength="9" />
+        <button onclick="calcCep()">Calcular Frete</button>
+      </div>
+      <div class="cep-result" id="cepResult">Envio blindado com seguro total e rastreamento dedicado.</div>
+
+      <details open>
+        <summary>Descrição do Produto <span>—</span></summary>
+        <p>O <strong>K-FANG 2033</strong> é uma peça conceitual de colecionismo que funde a arquitetura industrial X-Metal da Oakley, o monograma FF microgravado da Fendi e a curadoria experimental do Laboratory of K. Esculpido em liga de titânio aeroespacial com geometria dentada de alta precisão, dobradiças mecânicas aparentes e lentes ópticas com retículo gravado a laser.</p>
+      </details>
+
+      <details open>
+        <summary>Especificações Técnicas &amp; Lentes <span>—</span></summary>
+        <ul>
+          <li><strong>Armação:</strong> Liga X-Metal / Titânio Grau 5 usinada em CNC de 5 eixos</li>
+          <li><strong>Lente Chrome &amp; Amber:</strong> Deposição PVD a vácuo com Ouro 24K (Au 999.9)</li>
+          <li><strong>Lente Titanium &amp; Smoke:</strong> Deposição PVD a vácuo com Prata Fina (.999 Ag)</li>
+          <li><strong>Aro interno:</strong> Microgravação contínua do monograma geométrico</li>
+          <li><strong>Hastes:</strong> Arquitetura vazada com ponteiras anatômicas em elastômero de alta densidade</li>
+        </ul>
+      </details>
+
+      <details open>
+        <summary>Certificação Metalúrgica &amp; Origem <span>—</span></summary>
+        <p>Os metais preciosos aplicados no revestimento óptico seguem rastreabilidade de origem única certificada, acompanhados de dossiê técnico numerado, certificado de autenticidade em aço escovado e estojo rígido de arquivo com numeração individual de 01/50 a 50/50.</p>
+      </details>
+    </section>
+  </main>
+
+  <section class="dossier">
+    <div class="section-head">
+      <h2>Engenharia Óptica &amp; Justificativa Técnica — Patamar US$ 8.500,00</h2>
+    </div>
+    <div class="dossier-grid">
+      <div class="dossier-card">
+        <div class="num">01 / METALURGIA</div>
+        <h3>Ouro 24K &amp; Prata .999 na Lente</h3>
+        <p>Camadas microscópicas de Ouro 24K (edição Amber) e Prata Fina .999 (edição Dark Smoke) aplicadas via deposição física de vapor (PVD) a vácuo, elevando filtragem espectral, refletividade e valor intrínseco da peça.</p>
+      </div>
+      <div class="dossier-card">
+        <div class="num">02 / RASTREABILIDADE</div>
+        <h3>Extração de Minas Específicas</h3>
+        <p>Cada lote utiliza metais preciosos provenientes de minas certificadas de origem única, com laudo de pureza metalúrgica e registro vinculado ao número de série gravado na haste interna.</p>
+      </div>
+      <div class="dossier-card">
+        <div class="num">03 / USINAGEM</div>
+        <h3>CNC 5 Eixos em X-Metal</h3>
+        <p>Pontas tridimensionais, ponte dupla articulada, microparafusos de travamento e dobradiça mecânica aparente exigem tolerâncias micrométricas e acabamento manual de superfície em lotes reduzidos.</p>
+      </div>
+      <div class="dossier-card">
+        <div class="num">04 / ESCASSEZ</div>
+        <h3>Arquivo Numerado 01/50</h3>
+        <p>A produção estritamente limitada a 50 unidades globais posiciona o K-FANG 2033 na categoria de peça de exibição, arte vestível e colecionismo de arquivo com alto custo de ferramental por unidade.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="catalog">
+    <div class="section-head">
+      <div>
+        <h2>Catálogo Completo de Assets — K-FANG 2033 (24 Fotos)</h2>
+        <p style="font-size:12px;color:#666;margin-top:4px;">Clique em qualquer imagem para abrir em tela cheia.</p>
+      </div>
+      <div class="filters">
+        <button class="filter-btn active" onclick="filterAssets('all', this)">Todas (24)</button>
+        <button class="filter-btn" onclick="filterAssets('titanium', this)">Titanium &amp; Smoke</button>
+        <button class="filter-btn" onclick="filterAssets('amber', this)">Chrome &amp; Amber</button>
+        <button class="filter-btn" onclick="filterAssets('sheet', this)">Fichas &amp; Hero</button>
+      </div>
+    </div>
+    <div class="asset-grid" id="assetGrid"></div>
+  </section>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" aria-label="Fechar">×</button>
+    <img id="lbImg" src="" alt="" />
+    <div class="lightbox-caption" id="lbCap"></div>
+  </div>
+
+  <div class="drawer-backdrop" id="backdrop" onclick="closeCart()"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head">
+      <span>Sua Sacola</span>
+      <button onclick="closeCart()" style="font-size:18px;">×</button>
+    </div>
+    <div class="drawer-body">
+      <div class="cart-item">
+        <img id="cartImg" src="assets/hero-chrome-amber.png" alt="K-FANG 2033" />
+        <div>
+          <div style="font-size:13px;font-weight:700;">K-FANG 2033</div>
+          <div id="cartEd" style="font-size:11.5px;color:#666;">Chrome &amp; Amber (Ouro 24K)</div>
+          <div id="cartUnit" style="font-size:12px;font-weight:600;margin-top:4px;">R$ 49.300,00</div>
+          <div class="qty-row">
+            <button class="qty-btn" onclick="changeQty(-1)">−</button>
+            <span id="cartQty">1</span>
+            <button class="qty-btn" onclick="changeQty(1)">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="drawer-foot">
+      <div class="subtotal-row">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">R$ 49.300,00</span>
+      </div>
+      <button class="btn-primary" onclick="alert('Pedido de reserva enviado — K-FANG 2033 (Laboratory of K)')">Finalizar Reserva</button>
+    </div>
+  </aside>
+
+  <footer>Laboratory of K × Fendi × Oakley — Model 2033 // Arquivo Técnico Completo</footer>
+
+  <script>
+    const BASE_USD = 8500;
+    let currency = 'BRL';
+    let edition = 'gold';
+    let qty = 1;
+
+    const assets = [
+      { file: 'assets/hero-chrome-amber.png', label: 'Hero 3/4 — Chrome & Amber (Ouro 24K)', cat: 'sheet' },
+      { file: 'assets/hero-titanium-smoke.png', label: 'Hero 3/4 — Titanium & Smoke (Prata .999)', cat: 'sheet' },
+      { file: 'assets/spec-sheet-8-views.png', label: 'Ficha Técnica — 8 Ângulos', cat: 'sheet' },
+      { file: 'assets/spec-sheet-10-views.png', label: 'Ficha Técnica — 10 Ângulos', cat: 'sheet' },
+      { file: 'assets/spec-sheet-8-views-alt.png', label: 'Ficha Técnica — 8 Ângulos (Alt)', cat: 'sheet' },
+      { file: 'assets/editorial-chrome-amber-01.png', label: 'Editorial 01 — Chrome & Amber', cat: 'amber' },
+      { file: 'assets/titanium-model-01.png', label: 'Titanium & Smoke — Modelo 01 (3/4)', cat: 'titanium' },
+      { file: 'assets/titanium-model-02.png', label: 'Titanium & Smoke — Modelo 02 (Frontal)', cat: 'titanium' },
+      { file: 'assets/titanium-model-03.png', label: 'Titanium & Smoke — Modelo 03 (Perfil)', cat: 'titanium' },
+      { file: 'assets/titanium-model-04.png', label: 'Titanium & Smoke — Modelo 04 (Lab)', cat: 'titanium' },
+      { file: 'assets/titanium-macro-bridge.png', label: 'Macro — Ponte & Nosepiece', cat: 'titanium' },
+      { file: 'assets/titanium-macro-hinge.png', label: 'Macro — Dobradiça & Haste', cat: 'titanium' },
+      { file: 'assets/titanium-macro-lens.png', label: 'Macro — Lente & Aro Dentado', cat: 'titanium' },
+      { file: 'assets/titanium-front.png', label: 'Estúdio — Vista Frontal', cat: 'titanium' },
+      { file: 'assets/titanium-hero-34.png', label: 'Estúdio — Hero 3/4', cat: 'titanium' },
+      { file: 'assets/titanium-folded.png', label: 'Estúdio — Vista Dobrada', cat: 'titanium' },
+      { file: 'assets/amber-model-01.png', label: 'Chrome & Amber — Modelo 01 (3/4)', cat: 'amber' },
+      { file: 'assets/amber-model-02.png', label: 'Chrome & Amber — Modelo 02 (Frontal)', cat: 'amber' },
+      { file: 'assets/amber-model-03.png', label: 'Chrome & Amber — Modelo 03 (Ajuste)', cat: 'amber' },
+      { file: 'assets/amber-hero-34.png', label: 'Estúdio — Hero 3/4 (Ouro 24K)', cat: 'amber' },
+      { file: 'assets/amber-front.png', label: 'Estúdio — Vista Frontal (Ouro 24K)', cat: 'amber' },
+      { file: 'assets/amber-macro-bridge.png', label: 'Macro — Ponte & Retículo (Ouro 24K)', cat: 'amber' },
+      { file: 'assets/amber-macro-lens.png', label: 'Macro — Lente & Gravação FF', cat: 'amber' },
+      { file: 'assets/amber-folded.png', label: 'Estúdio — Vista Dobrada (Ouro 24K)', cat: 'amber' },
+    ];
+
+    const thumbList = {
+      gold: [
+        'assets/hero-chrome-amber.png',
+        'assets/amber-model-01.png',
+        'assets/amber-front.png',
+        'assets/amber-macro-bridge.png',
+        'assets/amber-macro-lens.png',
+        'assets/amber-folded.png'
+      ],
+      silver: [
+        'assets/hero-titanium-smoke.png',
+        'assets/titanium-model-01.png',
+        'assets/titanium-front.png',
+        'assets/titanium-macro-bridge.png',
+        'assets/titanium-macro-hinge.png',
+        'assets/titanium-folded.png'
+      ]
+    };
+
+    function renderThumbs() {
+      const bar = document.getElementById('thumbBar');
+      const list = thumbList[edition];
+      document.getElementById('mainImg').src = list[0];
+      bar.innerHTML = list.map((src, i) => `
+        <button class="thumb ${i === 0 ? 'active' : ''}" onclick="setMainImg('${src}', this)">
+          <img src="${src}" alt="Vista ${i+1}" />
+        </button>
+      `).join('');
+    }
+
+    function setMainImg(src, el) {
+      document.getElementById('mainImg').src = src;
+      document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function selectEdition(ed) {
+      edition = ed;
+      document.getElementById('swGold').classList.toggle('active', ed === 'gold');
+      document.getElementById('swSilver').classList.toggle('active', ed === 'silver');
+      const label = ed === 'gold' ? 'Chrome & Amber (Ouro 24K)' : 'Titanium & Dark Smoke (Prata .999)';
+      document.getElementById('editionLabel').textContent = label;
+      document.getElementById('cartEd').textContent = label;
+      document.getElementById('cartImg').src = ed === 'gold' ? 'assets/hero-chrome-amber.png' : 'assets/hero-titanium-smoke.png';
+      renderThumbs();
+    }
+
+    function fmtBRL(v) {
+      return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+    function fmtUSD(v) {
+      return v.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+    }
+
+    function setCurrency(c) {
+      currency = c;
+      document.getElementById('currUSD').classList.toggle('active', c === 'USD');
+      document.getElementById('currBRL').classList.toggle('active', c === 'BRL');
+      updatePrices();
+    }
+
+    function updatePrices() {
+      const fx = parseFloat(document.getElementById('fxInput').value) || 5.80;
+      const brl = BASE_USD * fx;
+      if (currency === 'BRL') {
+        document.getElementById('priceMain').textContent = fmtBRL(brl);
+        document.getElementById('priceSub').textContent = `10x de ${fmtBRL(brl / 10)} sem juros · Ref. ${fmtUSD(BASE_USD)}`;
+        document.getElementById('cartUnit').textContent = fmtBRL(brl);
+        document.getElementById('cartSubtotal').textContent = fmtBRL(brl * qty);
+      } else {
+        document.getElementById('priceMain').textContent = fmtUSD(BASE_USD);
+        document.getElementById('priceSub').textContent = `Approx. ${fmtBRL(brl)} · 1 USD = ${fx.toFixed(2)} BRL`;
+        document.getElementById('cartUnit').textContent = fmtUSD(BASE_USD);
+        document.getElementById('cartSubtotal').textContent = fmtUSD(BASE_USD * qty);
+      }
+      document.getElementById('cartQty').textContent = qty;
+      document.getElementById('cartCount').textContent = qty;
+    }
+
+    function calcCep() {
+      const v = document.getElementById('cepInput').value.replace(/\D/g, '');
+      const res = document.getElementById('cepResult');
+      if (v.length !== 8) {
+        res.textContent = 'Informe um CEP válido com 8 dígitos.';
+        return;
+      }
+      res.textContent = 'Transporte blindado cortesia (seguro total) — previsão: 3 a 5 dias úteis.';
+    }
+
+    function openCart() {
+      document.getElementById('backdrop').classList.add('open');
+      document.getElementById('drawer').classList.add('open');
+    }
+    function closeCart() {
+      document.getElementById('backdrop').classList.remove('open');
+      document.getElementById('drawer').classList.remove('open');
+    }
+    function addToCart() {
+      qty += 1;
+      updatePrices();
+      openCart();
+    }
+    function changeQty(delta) {
+      qty = Math.max(1, qty + delta);
+      updatePrices();
+    }
+
+    function renderCatalog(filter = 'all') {
+      const grid = document.getElementById('assetGrid');
+      const items = filter === 'all' ? assets : assets.filter(a => a.cat === filter);
+      grid.innerHTML = items.map(a => `
+        <div class="asset-card" onclick="openLightbox('${a.file}', '${a.label}')">
+          <img src="${a.file}" alt="${a.label}" loading="lazy" />
+          <div class="asset-meta">
+            <span>${a.label}</span>
+            <span class="asset-tag">${a.cat}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+    function filterAssets(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderCatalog(cat);
+    }
+    function openLightbox(src, cap) {
+      document.getElementById('lbImg').src = src;
+      document.getElementById('lbCap').textContent = cap;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    // Hover zoom
+    const zoomWrap = document.getElementById('zoomWrap');
+    const mainImg = document.getElementById('mainImg');
+    zoomWrap.addEventListener('mousemove', e => {
+      const r = zoomWrap.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width) * 100;
+      const y = ((e.clientY - r.top) / r.height) * 100;
+      mainImg.style.transformOrigin = `${x}% ${y}%`;
+      mainImg.style.transform = 'scale(1.65)';
+    });
+    zoomWrap.addEventListener('mouseleave', () => {
+      mainImg.style.transform = 'scale(1)';
+    });
+
+    renderThumbs();
+    renderCatalog('all');
+    updatePrices();
+  </script>
+</body>
+</html>
