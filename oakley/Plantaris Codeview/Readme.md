@@ -20,7 +20,7 @@ https://oakley-plantariscodeview.vercel.app
 
 <img width="2304" height="1728" alt="Gemini_Generated_Image (80)" src="https://github.com/user-attachments/assets/daf93437-122a-40fc-970e-f80f15c56fa2" />
 
-<img width="864" height="1152" alt="image_24890de5" src="https://github.com/user-attachments/assets/b5fc99d3-4766-4ec1-9cf6-81d582f20a2d" />
+<img width="1728" height="2304" alt="image_45f8a154" src="https://github.com/user-attachments/assets/add985e2-0f83-498a-a5ce-4ed14788a70e" />
 
 <img width="1728" height="2304" alt="Gemini_Generated_Image (62)" src="https://github.com/user-attachments/assets/5779d304-1e7a-4531-84fe-2691945b62d6" />
 
