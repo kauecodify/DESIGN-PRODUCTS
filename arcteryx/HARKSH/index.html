@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HARKSH × Laboratory of K × Gucci × Arc'teryx — Archive Outerwear</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f5f5f4;
+      --surface-alt: #ecebe8;
+      --text: #111111;
+      --muted: #666664;
+      --border: #e2e1de;
+      --accent: #111111;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-nav {
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .currency-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .currency-toggle button {
+      background: transparent;
+      border: none;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .currency-toggle button.active {
+      background: var(--text);
+      color: #fff;
+    }
+
+    .bag-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .archive-banner {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+    }
+
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 40px 32px 80px;
+    }
+
+    .product-hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 56px;
+      align-items: start;
+      margin-bottom: 88px;
+    }
+
+    .hero-media {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    .product-info {
+      position: sticky;
+      top: 88px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .price-box {
+      padding: 20px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .main-price {
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .installments {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .fx-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .edition-group {
+      margin-bottom: 28px;
+    }
+
+    .edition-label {
+      font-size: 13px;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .edition-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .edition-btn {
+      text-align: left;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: border-color 0.2s;
+    }
+
+    .edition-btn.active {
+      border-color: var(--text);
+      background: var(--surface);
+      font-weight: 500;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: #fff;
+      border: none;
+      padding: 16px;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 14px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .shipping-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+
+    .spec-section {
+      border-top: 1px solid var(--border);
+      padding: 20px 0;
+    }
+
+    .spec-section h3 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+
+    .spec-section p,
+    .spec-section li {
+      font-size: 14px;
+      color: #333332;
+      margin-bottom: 8px;
+    }
+
+    .spec-section ul {
+      padding-left: 18px;
+    }
+
+    .engineering-section {
+      border-top: 1px solid var(--border);
+      padding-top: 64px;
+      margin-bottom: 88px;
+    }
+
+    .engineering-section h2 {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 36px;
+      letter-spacing: -0.01em;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .pillar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 28px 24px;
+    }
+
+    .pillar-num {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .pillar-card h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .pillar-card p {
+      font-size: 13px;
+      color: #444442;
+      line-height: 1.55;
+    }
+
+    .catalog-section {
+      border-top: 1px solid var(--border);
+      padding-top: 64px;
+    }
+
+    .catalog-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .catalog-header h2 {
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .catalog-header p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-tab {
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .filter-tab.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    .assets-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .asset-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+      overflow: hidden;
+      transition: transform 0.2s ease;
+    }
+
+    .asset-card:hover img {
+      transform: scale(1.02);
+    }
+
+    .asset-card img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .asset-meta {
+      padding: 12px 14px;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+
+    .asset-meta span:last-child {
+      color: var(--muted);
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 17, 17, 0.92);
+      z-index: 60;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-height: 90vh;
+      max-width: 90vw;
+      object-fit: contain;
+    }
+
+    .close-lightbox {
+      position: absolute;
+      top: 24px;
+      right: 32px;
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 32px;
+      cursor: pointer;
+    }
+
+    .drawer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 50;
+      justify-content: flex-end;
+    }
+
+    .drawer.open {
+      display: flex;
+    }
+
+    .drawer-panel {
+      width: 400px;
+      max-width: 100%;
+      background: #fff;
+      height: 100%;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 32px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    @media (max-width: 960px) {
+      .product-hero {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .product-info {
+        position: static;
+      }
+      .pillars-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .assets-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .pillars-grid,
+      .assets-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="archive-banner">
+    Edição de Arquivo Numerada 01/30 — Membrana Gore-Tex Pro 3L &amp; Jacquard Monograma GG Selado Termicamente
+  </div>
+
+  <header>
+    <div class="brand-nav">HARKSH × Laboratory of K × Gucci × Arc'teryx</div>
+    <div class="nav-actions">
+      <div class="currency-toggle">
+        <button id="btn-usd" onclick="setCurrency('USD')">USD $</button>
+        <button id="btn-brl" class="active" onclick="setCurrency('BRL')">BRL R$</button>
+      </div>
+      <button class="bag-btn" onclick="toggleDrawer(true)">Sacola (1)</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="product-hero">
+      <div class="hero-media">
+        <img id="hero-img" src="assets/06.png" alt="HARKSH × Laboratory of K × Gucci × Arc'teryx" />
+      </div>
+
+      <div class="product-info">
+        <div class="eyebrow">Archive Outerwear · Model 2030</div>
+        <h1>HARKSH × Laboratory of K × Gucci × Arc'teryx</h1>
+        <p class="subtitle">Tiragem Numerada 01/30 · Sobretudo Técnico Full-Length Gore-Tex 3L</p>
+
+        <div class="price-box">
+          <div class="main-price" id="display-price">R$ 116.000,00</div>
+          <div class="installments" id="display-installments">10x de R$ 11.600,00 sem juros · Ref. US$ 20,000.00</div>
+          <div class="fx-note">Câmbio 1 USD = 5.80 BRL</div>
+        </div>
+
+        <div class="edition-group">
+          <span class="edition-label">Edição: <strong id="selected-edition-label">Taped Seam Expedition (Masculino &amp; Balaclava)</strong></span>
+          <div class="edition-options">
+            <button class="edition-btn active" onclick="selectEdition(this, 'Taped Seam Expedition (Masculino &amp; Balaclava)', 'assets/06.png')">
+              <span>Taped Seam Expedition · Costuras Seladas</span>
+              <span>US$ 20,000</span>
+            </button>
+            <button class="edition-btn" onclick="selectEdition(this, '45° Minimal Wrap (Touca Puffer Gucci)', 'assets/01.png')">
+              <span>45° Minimal Wrap · Touca Puffer Gucci</span>
+              <span>US$ 20,000</span>
+            </button>
+            <button class="edition-btn" onclick="selectEdition(this, '45° Minimal Wrap (Balaclava Monograma)', 'assets/04.png')">
+              <span>45° Minimal Wrap · Balaclava Monograma</span>
+              <span>US$ 20,000</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="cta-group">
+          <button class="btn-primary" onclick="toggleDrawer(true)">Adicionar à Sacola</button>
+          <button class="btn-secondary" onclick="alert('Frete blindado internacional incluso para reservas da edição 01/30.')">Calcular Frete</button>
+        </div>
+        <p class="shipping-note">Envio blindado com seguro total e rastreamento dedicado.</p>
+
+        <div class="spec-section">
+          <h3>Descrição do Produto —</h3>
+          <p>O sobretudo de arquivo <strong>HARKSH × Laboratory of K × Gucci × Arc'teryx</strong> sintetiza a engenharia alpina de alta performance da Arc'teryx, o jacquard monograma GG de arquivo da Gucci e a direção experimental da HARKSH e do Laboratory of K. Construído em silhueta alongada até o tornozelo com gola funil estruturada, capuz técnico integrado e vedação termossoldada de nível expedicionário.</p>
+        </div>
+
+        <div class="spec-section">
+          <h3>Especificações Técnicas &amp; Construção —</h3>
+          <ul>
+            <li><strong>Membrana Externa:</strong> Jacquard Monograma GG laminado sobre Gore-Tex Pro 3 Camadas impermeável e corta-vento</li>
+            <li><strong>Vedação Técnica:</strong> Fitas termossoldadas em preto fosco de 18mm nos ombros, cintura, punhos e bolsos</li>
+            <li><strong>Fechamento:</strong> Zíper estanque YKK AquaGuard® com angulação de 45° e vista corta-vento</li>
+            <li><strong>Acessórios de Cabeça:</strong> Balaclava anatômica em monograma GG ou touca puffer acolchoada com bordado tonal e ajuste elástico</li>
+            <li><strong>Identificação:</strong> Emblema Archaeopteryx bordado em preto fosco na manga esquerda e placa interna numerada</li>
+          </ul>
+        </div>
+
+        <div class="spec-section">
+          <h3>Certificação Têxtil &amp; Origem —</h3>
+          <p>Cada exemplar é produzido sob encomenda em ateliê técnico especializado, acompanhado de dossiê de engenharia têxtil, certificado de autenticidade em aço escovado gravado a laser e capa rígida de arquivo numerada de 01/30 a 30/30.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="engineering-section">
+      <h2>Engenharia Têxtil &amp; Justificativa Técnica — Patamar US$ 20,000.00</h2>
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <span class="pillar-num">01 / LAMINAÇÃO</span>
+          <h3>Jacquard GG × Gore-Tex Pro 3L</h3>
+          <p>Fusão sob pressão e temperatura controladas do tecido monograma de alta gramatura com membrana microporosa ePTFE, garantindo coluna d'água de 28.000mm sem comprometer o caimento estruturado.</p>
+        </div>
+        <div class="pillar-card">
+          <span class="pillar-num">02 / TERMOSSOLDAGEM</span>
+          <h3>Costuras Seladas à Mão</h3>
+          <p>Mais de 14 metros lineares de fita de vedação em poliuretano preto fosco aplicados manualmente sobre cada costura externa e interna para estanqueidade absoluta em condições climáticas extremas.</p>
+        </div>
+        <div class="pillar-card">
+          <span class="pillar-num">03 / ARQUITETURA</span>
+          <h3>Corte Full-Length &amp; Gola Funil</h3>
+          <p>Modelagem arquitetônica até o tornozelo com fechamento assimétrico de 45°, zíper estanque elevado para zero deformação ao longo do tempo e sistemas modulares de balaclava e touca puffer.</p>
+        </div>
+        <div class="pillar-card">
+          <span class="pillar-num">04 / ESCASSEZ</span>
+          <h3>Arquivo Numerado 01/30</h3>
+          <p>Produção estritamente limitada a 30 unidades globais, posicionando a peça no segmento de alta-costura técnica de colecionador e arte vestível de arquivo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog-section">
+      <div class="catalog-header">
+        <div>
+          <h2>Catálogo Completo de Assets — HARKSH × Laboratory of K × Gucci × Arc'teryx (06 Fotos)</h2>
+          <p>Clique em qualquer imagem para abrir em tela cheia.</p>
+        </div>
+        <div class="filter-tabs">
+          <button class="filter-tab active" onclick="filterAssets('all', this)">Todas (06)</button>
+          <button class="filter-tab" onclick="filterAssets('taped', this)">Taped Seam Expedition</button>
+          <button class="filter-tab" onclick="filterAssets('wrap', this)">45° Minimal Wrap</button>
+          <button class="filter-tab" onclick="filterAssets('duo', this)">Editorial Dupla</button>
+        </div>
+      </div>
+
+      <div class="assets-grid">
+        <div class="asset-card" data-category="wrap" onclick="openLightbox('assets/01.png')">
+          <img src="assets/01.png" alt="01 - Feminino 3/4 Costas Touca Puffer" />
+          <div class="asset-meta"><span>01 · 45° Minimal Wrap · 3/4 Costas</span><span>Feminino · Touca Puffer</span></div>
+        </div>
+        <div class="asset-card" data-category="duo" onclick="openLightbox('assets/02.png')">
+          <img src="assets/02.png" alt="02 - Editorial Dupla Frontal" />
+          <div class="asset-meta"><span>02 · Editorial Dupla · Visão Frontal</span><span>Studio Archive</span></div>
+        </div>
+        <div class="asset-card" data-category="taped" onclick="openLightbox('assets/03.png')">
+          <img src="assets/03.png" alt="03 - Masculino Perfil Lateral" />
+          <div class="asset-meta"><span>03 · Taped Seam Expedition · Perfil</span><span>Masculino · Lateral</span></div>
+        </div>
+        <div class="asset-card" data-category="wrap" onclick="openLightbox('assets/04.png')">
+          <img src="assets/04.png" alt="04 - Feminino Frontal Balaclava" />
+          <div class="asset-meta"><span>04 · 45° Minimal Wrap · Frontal</span><span>Feminino · Balaclava</span></div>
+        </div>
+        <div class="asset-card" data-category="taped" onclick="openLightbox('assets/05.png')">
+          <img src="assets/05.png" alt="05 - Masculino 3/4 Movimento" />
+          <div class="asset-meta"><span>05 · Taped Seam Expedition · 3/4</span><span>Masculino · Movimento</span></div>
+        </div>
+        <div class="asset-card" data-category="taped" onclick="openLightbox('assets/06.png')">
+          <img src="assets/06.png" alt="06 - Masculino Frontal Balaclava" />
+          <div class="asset-meta"><span>06 · Taped Seam Expedition · Frontal</span><span>Masculino · Balaclava</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    HARKSH × Laboratory of K × Gucci × Arc'teryx — Model 2030 // Arquivo Técnico Completo
+  </footer>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="close-lightbox" onclick="closeLightbox()">×</button>
+    <img id="lightbox-img" src="" alt="Visualização Ampliada" />
+  </div>
+
+  <div class="drawer" id="drawer" onclick="if(event.target===this) toggleDrawer(false)">
+    <div class="drawer-panel">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:16px;margin-bottom:20px;">
+          <strong>Sua Sacola</strong>
+          <button onclick="toggleDrawer(false)" style="background:none;border:none;font-size:22px;cursor:pointer;">×</button>
+        </div>
+        <div style="display:flex;gap:14px;align-items:center;">
+          <img id="bag-thumb" src="assets/06.png" style="width:72px;height:96px;object-fit:cover;border:1px solid var(--border);" />
+          <div>
+            <div style="font-size:13px;font-weight:600;">HARKSH × Laboratory of K × Gucci × Arc'teryx</div>
+            <div id="bag-edition" style="font-size:12px;color:var(--muted);margin:4px 0;">Taped Seam Expedition (Masculino &amp; Balaclava)</div>
+            <div id="bag-price" style="font-size:14px;font-weight:600;">R$ 116.000,00</div>
+          </div>
+        </div>
+      </div>
+      <div style="border-top:1px solid var(--border);padding-top:16px;">
+        <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:14px;">
+          <span>Subtotal</span>
+          <span id="bag-subtotal">R$ 116.000,00</span>
+        </div>
+        <button class="btn-primary" style="width:100%;" onclick="alert('Solicitação de reserva numerada 01/30 registrada.')">Finalizar Reserva</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function setCurrency(curr) {
+      document.getElementById('btn-usd').classList.toggle('active', curr === 'USD');
+      document.getElementById('btn-brl').classList.toggle('active', curr === 'BRL');
+
+      const priceText = curr === 'BRL' ? 'R$ 116.000,00' : 'US$ 20,000.00';
+      const instText = curr === 'BRL'
+        ? '10x de R$ 11.600,00 sem juros · Ref. US$ 20,000.00'
+        : 'Wire Transfer / Escrow · Ref. R$ 116.000,00';
+
+      document.getElementById('display-price').textContent = priceText;
+      document.getElementById('display-installments').textContent = instText;
+      document.getElementById('bag-price').textContent = priceText;
+      document.getElementById('bag-subtotal').textContent = priceText;
+    }
+
+    function selectEdition(btn, name, imgPath) {
+      document.querySelectorAll('.edition-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('selected-edition-label').textContent = name;
+      document.getElementById('hero-img').src = imgPath;
+      document.getElementById('bag-edition').textContent = name;
+      document.getElementById('bag-thumb').src = imgPath;
+    }
+
+    function filterAssets(category, btn) {
+      document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.asset-card').forEach(card => {
+        card.style.display = (category === 'all' || card.dataset.category === category) ? 'block' : 'none';
+      });
+    }
+
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    function toggleDrawer(open) {
+      document.getElementById('drawer').classList.toggle('open', open);
+    }
+  </script>
+</body>
+</html>
