@@ -4,4 +4,4 @@
 
 ### ARCTERYX > https://github.com/kauecodify/DESIGN-PRODUCTS/tree/main/arcteryx
 
-### SOLOMON > https://github.com/kauecodify/DESIGN-PRODUCTS/tree/main/salomon
+### SALOMON > https://github.com/kauecodify/DESIGN-PRODUCTS/tree/main/salomon
